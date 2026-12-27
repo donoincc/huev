@@ -19,12 +19,7 @@
       --rec-red: #ff3b30;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
       background-color: var(--bg);
@@ -37,14 +32,9 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      width: 100%;
-      max-width: 430px;
-      display: flex;
-      flex-direction: column;
-    }
+    .container { width: 100%; max-width: 430px; display: flex; flex-direction: column; }
 
-    /* 뷰파인더 헤더 영역 */
+    /* 뷰파인더 헤더 */
     .viewfinder {
       position: relative;
       padding: 40px 24px 34px;
@@ -55,54 +45,277 @@
       text-align: center;
     }
 
-    /* 뷰파인더 네 모서리 브래킷 */
-    .corner {
-      position: absolute;
-      width: 18px;
-      height: 18px;
-      pointer-events: none;
-    }
+    .corner { position: absolute; width: 18px; height: 18px; pointer-events: none; }
+    .corner.tl { top: 0; left: 0; border-top: 1.5px solid var(--frame-line); border-left: 1.5px solid var(--frame-line); border-top-left-radius: 4px; }
+    .corner.tr { top: 0; right: 0; border-top: 1.5px solid var(--frame-line); border-right: 1.5px solid var(--frame-line); border-top-right-radius: 4px; }
+    .corner.bl { bottom: 0; left: 0; border-bottom: 1.5px solid var(--frame-line); border-left: 1.5px solid var(--frame-line); border-bottom-left-radius: 4px; }
+    .corner.br { bottom: 0; right: 0; border-bottom: 1.5px solid var(--frame-line); border-right: 1.5px solid var(--frame-line); border-bottom-right-radius: 4px; }
 
-    .corner.tl {
-      top: 0;
-      left: 0;
-      border-top: 1.5px solid var(--frame-line);
-      border-left: 1.5px solid var(--frame-line);
-      border-top-left-radius: 4px;
-    }
-
-    .corner.tr {
-      top: 0;
-      right: 0;
-      border-top: 1.5px solid var(--frame-line);
-      border-right: 1.5px solid var(--frame-line);
-      border-top-right-radius: 4px;
-    }
-
-    .corner.bl {
-      bottom: 0;
-      left: 0;
-      border-bottom: 1.5px solid var(--frame-line);
-      border-left: 1.5px solid var(--frame-line);
-      border-bottom-left-radius: 4px;
-    }
-
-    .corner.br {
-      bottom: 0;
-      right: 0;
-      border-bottom: 1.5px solid var(--frame-line);
-      border-right: 1.5px solid var(--frame-line);
-      border-bottom-right-radius: 4px;
-    }
-
-    /* 좌우 크로스헤어(+) 마크 */
     .crosshair {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 16px;
-      font-weight: 300;
-      color: rgba(255, 255, 255, 0.16);
-      user-select: none;
-      pointer-events: none;
+      position: absolute; top: 50%; transform: translateY(-50%);
+      font-size: 16px; font-weight: 300; color: rgba(255, 255, 255, 0.16); user-select: none; pointer-events: none;
     }
+    .crosshair.left { left: 12px; }
+    .crosshair.right { right: 12px; }
+
+    .rec-indicator {
+      position: absolute; top: 12px; right: 16px; display: inline-flex; align-items: center; gap: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: var(--rec-red); user-select: none;
+    }
+    .rec-dot {
+      width: 6px; height: 6px; border-radius: 50%; background-color: var(--rec-red);
+      box-shadow: 0 0 8px rgba(255, 59, 48, 0.75); animation: pulse 2.2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    .avatar {
+      width: 92px; height: 92px; border-radius: 50%; background-color: #ffffff;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .avatar svg { width: 68px; height: 68px; }
+
+    h1 { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; color: var(--text-primary); }
+    .bio { font-size: 14px; line-height: 1.5; color: var(--text-secondary); font-weight: 400; word-break: keep-all; }
+
+    /* 카테고리 */
+    .section { margin-bottom: 24px; }
+    .section:last-of-type { margin-bottom: 28px; }
+    .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding: 0 2px; }
+    .section-title { font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; }
+    .section-line { flex: 1; height: 1px; background: linear-gradient(to right, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)); }
+
+    /* 카드 목록 */
+    .links { display: flex; flex-direction: column; gap: 12px; }
+    .app-card {
+      display: flex; align-items: center; gap: 14px;
+      background-color: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px 16px 12px 12px;
+      text-decoration: none; color: inherit;
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .app-card:hover { background-color: var(--card-bg-hover); border-color: var(--border-hover); transform: translateY(-1px); }
+    .app-card:active { transform: scale(0.985); }
+
+    .app-icon {
+      width: 48px; height: 48px; border-radius: 12px; background-color: #ffffff;
+      flex-shrink: 0; display: flex; align-items: center; justify-content: center; overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+    .app-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .app-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .app-name { font-size: 15.5px; font-weight: 600; color: var(--text-primary); letter-spacing: -0.01em; }
+    .app-desc { font-size: 13px; line-height: 1.4; color: var(--text-secondary); word-break: keep-all; }
+
+    /* 배지 */
+    .badge { font-size: 10px; font-weight: 700; letter-spacing: 0.05em; padding: 3px 8px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
+    .badge-latest { background-color: rgba(245, 166, 35, 0.14); border: 1px solid rgba(245, 166, 35, 0.35); color: #f5b942; }
+    .badge-free { background-color: rgba(52, 199, 89, 0.14); border: 1px solid rgba(52, 199, 89, 0.32); color: #4cd964; }
+
+    /* 언어 전환 */
+    .lang-switcher { margin-top: auto; display: flex; justify-content: center; align-items: center; gap: 6px; padding-top: 8px; }
+    .lang-btn {
+      background: none; border: none; color: var(--text-muted); font-size: 12px; font-weight: 500;
+      padding: 4px 8px; border-radius: 6px; cursor: pointer; transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    .lang-btn:hover { color: var(--text-secondary); }
+    .lang-btn.active { color: var(--text-primary); background-color: rgba(255, 255, 255, 0.08); }
+    .lang-divider { color: rgba(255, 255, 255, 0.14); font-size: 11px; user-select: none; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="viewfinder">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <span class="crosshair left">+</span><span class="crosshair right">+</span>
+      <div class="rec-indicator" aria-hidden="true"><span class="rec-dot"></span><span>REC</span></div>
+      <div class="avatar" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="38" cy="50" r="24" stroke="#f7b924" stroke-width="5" stroke-dasharray="6 4" stroke-linecap="round"/>
+          <circle cx="62" cy="50" r="24" stroke="#ef4437" stroke-width="5"/>
+        </svg>
+      </div>
+      <h1>@HUEV.Official</h1>
+      <p class="bio" data-i18n="bio">Creating analog-style filter<br>&amp; camera apps. (iOS only)</p>
+    </header>
+
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="catCameras">CAMERAS</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="links">
+        <a class="app-card" href="https://apps.apple.com/app/instie/id6840019649" target="_blank" rel="noopener noreferrer">
+          <div class="app-icon">
+            <svg width="42" height="42" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g transform="rotate(-12 18 22)"><rect x="6" y="7" width="18" height="23" rx="1.5" fill="#fff" stroke="#e5e5e5"/><rect x="8.5" y="9.5" width="13" height="13" fill="#f7ca18"/></g>
+              <g transform="rotate(11 26 23)"><rect x="17" y="9" width="18" height="23" rx="1.5" fill="#fff" stroke="#e5e5e5"/><rect x="19.5" y="11.5" width="13" height="13" fill="#e61c24"/></g>
+            </svg>
+          </div>
+          <div class="app-info">
+            <div class="app-top-row">
+              <span class="app-name">Instie</span>
+              <span class="badge badge-latest" data-i18n="badgeLatest">LAST RELEASED</span>
+            </div>
+            <p class="app-desc" data-i18n="descInstie">Instant Camera like Polaroid &amp; Instax</p>
+          </div>
+        </a>
+
+        <a class="app-card" href="https://apps.apple.com/app/ipen-ee7/id1427138753" target="_blank" rel="noopener noreferrer">
+          <div class="app-icon">
+            <svg width="42" height="42" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="22" cy="22" r="15" fill="#ebebeb"/>
+              <rect x="12" y="14.5" width="10" height="15" fill="#e61c24"/>
+              <rect x="22" y="14.5" width="10" height="15" fill="#f5c518"/>
+              <circle cx="8" cy="36" r="1.8" fill="#e61c24"/>
+            </svg>
+          </div>
+          <div class="app-info">
+            <div class="app-top-row"><span class="app-name">iPen EE7</span></div>
+            <p class="app-desc" data-i18n="descIpenEe7">Half-Frame Camera</p>
+          </div>
+        </a>
+
+        <a class="app-card" href="https://apps.apple.com/app/ipen-noir/id6832230739" target="_blank" rel="noopener noreferrer">
+          <div class="app-icon">
+            <svg width="42" height="42" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="22" cy="22" r="15" fill="#ebebeb"/>
+              <rect x="12" y="14.5" width="10" height="15" fill="#4f4f4f"/>
+              <rect x="22" y="14.5" width="10" height="15" fill="#bdbdbd"/>
+              <circle cx="8" cy="36" r="1.8" fill="#333"/>
+            </svg>
+          </div>
+          <div class="app-info">
+            <div class="app-top-row">
+              <span class="app-name">iPen Noir</span>
+              <span class="badge badge-free" data-i18n="badgeFree">FREE</span>
+            </div>
+            <p class="app-desc" data-i18n="descIpenNoir">Half-Frame Camera. 100% Free!</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="catFilters">FILTERS</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="links">
+        <a class="app-card" href="https://apps.apple.com/app/huev-g/id6827580482" target="_blank" rel="noopener noreferrer">
+          <div class="app-icon">
+            <svg width="42" height="42" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="22" cy="22" r="17" fill="#fafafa"/>
+              <circle cx="17.5" cy="22" r="9.5" stroke="#f7b924" stroke-width="2" stroke-dasharray="2.5 2" stroke-linecap="round"/>
+              <circle cx="26.5" cy="22" r="9.5" stroke="#ef4437" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="app-info">
+            <div class="app-top-row"><span class="app-name">HUEV:G</span></div>
+            <p class="app-desc" data-i18n="descHuevG">A film-inspired color filter app</p>
+          </div>
+        </a>
+
+        <a class="app-card" href="https://apps.apple.com/app/huev-n/id6827573731" target="_blank" rel="noopener noreferrer">
+          <div class="app-icon">
+            <svg width="42" height="42" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="22" cy="22" r="17" fill="#fafafa"/>
+              <circle cx="17.5" cy="22" r="9.5" stroke="#757575" stroke-width="2" stroke-dasharray="2.5 2" stroke-linecap="round"/>
+              <circle cx="26.5" cy="22" r="9.5" stroke="#424242" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="app-info">
+            <div class="app-top-row">
+              <span class="app-name">HUEV:N</span>
+              <span class="badge badge-free" data-i18n="badgeFree">FREE</span>
+            </div>
+            <p class="app-desc" data-i18n="descHuevN">Black-and-white filter app. 100% Free!</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <footer class="lang-switcher" aria-label="Language switcher">
+      <button class="lang-btn" data-lang="en" type="button">EN</button>
+      <span class="lang-divider">/</span>
+      <button class="lang-btn" data-lang="ko" type="button">한국어</button>
+      <span class="lang-divider">/</span>
+      <button class="lang-btn" data-lang="ja" type="button">日本語</button>
+    </footer>
+  </main>
+
+  <script>
+    const translations = {
+      en: {
+        bio: "Creating analog-style filter<br>&amp; camera apps. (iOS only)",
+        catCameras: "CAMERAS",
+        catFilters: "FILTERS",
+        badgeLatest: "LAST RELEASED",
+        badgeFree: "FREE",
+        descInstie: "Instant Camera like Polaroid &amp; Instax",
+        descIpenEe7: "Half-Frame Camera",
+        descIpenNoir: "Half-Frame Camera. 100% Free!",
+        descHuevG: "A film-inspired color filter app",
+        descHuevN: "Black-and-white filter app. 100% Free!"
+      },
+      ko: {
+        bio: "아날로그 감성의 필름 필터 &amp;<br>카메라 앱을 만듭니다. (iOS 전용)",
+        catCameras: "CAMERAS",
+        catFilters: "FILTERS",
+        badgeLatest: "최신 출시",
+        badgeFree: "무료",
+        descInstie: "폴라로이드 &amp; 인스탁스 감성 즉석 카메라",
+        descIpenEe7: "하프 프레임 필름 카메라",
+        descIpenNoir: "하프 프레임 흑백 카메라 · 100% 무료!",
+        descHuevG: "필름 감성 컬러 필터 앱",
+        descHuevN: "흑백 필름 필터 앱 · 100% 무료!"
+      },
+      ja: {
+        bio: "アナログ風のフィルムフィルター＆<br>カメラアプリを制作しています。(iOS専用)",
+        catCameras: "CAMERAS",
+        catFilters: "FILTERS",
+        badgeLatest: "最新リリース",
+        badgeFree: "無料",
+        descInstie: "ポラロイド＆チェキ風インスタントカメラ",
+        descIpenEe7: "ハーフフレームカメラ",
+        descIpenNoir: "ハーフフレームモノクロカメラ・完全無料！",
+        descHuevG: "フィルム風カラーフィルターアプリ",
+        descHuevN: "モノクロフィルムフィルターアプリ・完全無料！"
+      }
+    };
+
+    function applyLanguage(lang) {
+      const target = translations[lang] ? lang : "en";
+      document.documentElement.lang = target;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[target][key]) el.innerHTML = translations[target][key];
+      });
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === target);
+      });
+    }
+
+    function detectInitialLanguage() {
+      const saved = localStorage.getItem("huev_lang");
+      if (saved && translations[saved]) return saved;
+      const browserLang = (navigator.language || "en").toLowerCase();
+      if (browserLang.startsWith("ko")) return "ko";
+      if (browserLang.startsWith("ja")) return "ja";
+      return "en";
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const selected = btn.getAttribute("data-lang");
+        localStorage.setItem("huev_lang", selected);
+        applyLanguage(selected);
+      });
+    });
+
+    applyLanguage(detectInitialLanguage());
+  </script>
+</body>
+</html>
